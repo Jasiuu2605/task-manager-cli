@@ -1,6 +1,7 @@
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.Comparator;
 
 public class TaskManager {
     private List<Task> tasks = new ArrayList<>();
@@ -32,6 +33,18 @@ public class TaskManager {
 
     public List<Task> getTasksByStatus(TaskStatus status) {
         return tasks.stream().filter(task -> task.getStatus() == status).toList();
+    }
+
+    public List<Task> getTasksByPriority(TaskPriority priority) {
+        return tasks.stream()
+                .filter(task -> task.getPriority() == priority)
+                .toList();
+    }
+
+    public List<Task> getTaskSortedByPriority() {
+        return tasks.stream()
+                .sorted(Comparator.comparing(Task::getPriority).reversed())
+                .toList();
     }
 
 

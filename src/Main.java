@@ -1,6 +1,3 @@
-import java.util.List;
-import java.util.Optional;
-
 public class Main {
     public static void main(String[] args) {
 
@@ -10,54 +7,45 @@ public class Main {
                 1,
                 "Learn Java",
                 "Practice Java basics",
-                TaskStatus.TODO
+                TaskStatus.TODO,
+                TaskPriority.HIGH
         );
 
         Task task2 = new Task(
                 2,
                 "Learn SQL",
                 "Practice SQL queries",
-                TaskStatus.TODO
+                TaskStatus.TODO,
+                TaskPriority.MEDIUM
         );
 
         Task task3 = new Task(
                 3,
-                "Learn Mongo",
-                "Practice Mongo queries",
-                TaskStatus.TODO
-        );
-
-        Task task4 = new Task(
-                4,
-                "Learn Next",
-                "Practice Next",
-                TaskStatus.TODO
+                "Clean code",
+                "Read about clean code",
+                TaskStatus.IN_PROGRESS,
+                TaskPriority.LOW
         );
 
         taskManager.addTask(task1);
         taskManager.addTask(task2);
         taskManager.addTask(task3);
-        taskManager.addTask(task4);
 
-        Optional<Task> foundTask = taskManager.findTaskById(2);
+        System.out.println("ALL TASKS:");
+        System.out.println(taskManager.getTasks());
 
-        foundTask.ifPresent(task -> {
-            System.out.println(task.getTitle());
-        });
+        System.out.println();
 
-        taskManager.changeTaskStatus(1, TaskStatus.IN_PROGRESS);
+        System.out.println("HIGH PRIORITY:");
+        System.out.println(
+                taskManager.getTasksByPriority(TaskPriority.HIGH)
+        );
 
-        taskManager.changeTaskStatus(1, TaskStatus.DONE);
-//        taskManager.removeTask(2);
+        System.out.println();
 
-
-        List<Task> todoTasks = taskManager.getTasksByStatus(TaskStatus.TODO);
-        List<Task> inProgressTasks = taskManager.getTasksByStatus(TaskStatus.IN_PROGRESS);
-
-        System.out.println("TODO:");
-        System.out.println(todoTasks);
-
-        System.out.println("IN PROGRESS:");
-        System.out.println(inProgressTasks);
+        System.out.println("SORTED BY PRIORITY:");
+        System.out.println(
+                taskManager.getTaskSortedByPriority()
+        );
     }
 }

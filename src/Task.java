@@ -3,12 +3,14 @@ public class Task {
     private String title;
     private String description;
     private TaskStatus status;
+    private TaskPriority priority;
 
-    public Task(int id, String title, String description, TaskStatus status) {
+    public Task(int id, String title, String description, TaskStatus status, TaskPriority priority) {
         this.id = id;
         this.title = title;
         this.description = description;
         this.status = status;
+        this.priority = priority;
     }
 
     public int getId() {
@@ -31,6 +33,10 @@ public class Task {
         this.status = newStatus;
     }
 
+    public TaskPriority getPriority() {
+        return priority;
+    }
+
     @Override
     public String toString() {
         return "Task{" +
@@ -38,6 +44,7 @@ public class Task {
                 ", title='" + title + '\'' +
                 ", description='" + description + '\'' +
                 ", status=" + status +
+                ", priority=" + priority +
                 '}';
     }
 }

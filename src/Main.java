@@ -51,11 +51,26 @@ public class Main {
                     System.out.println("Description: ");
                     String description = scanner.nextLine();
 
+                    System.out.println("Priority: ");
+                    System.out.println("1. LOW");
+                    System.out.println("2. MEDIUM");
+                    System.out.println("3. HIGH");
+
+                    int priorityOption = scanner.nextInt();
+                    scanner.nextLine();
+
+                    TaskPriority priority = switch (priorityOption) {
+                        case 1 -> TaskPriority.LOW;
+                        case 2 -> TaskPriority.MEDIUM;
+                        case 3 -> TaskPriority.HIGH;
+                        default -> TaskPriority.MEDIUM;
+                    };
+
                     Task task = new Task(id,
                             title,
                             description,
                             TaskStatus.TODO,
-                            TaskPriority.MEDIUM);
+                            priority);
 
                     taskManager.addTask(task);
                     System.out.println("Task added");

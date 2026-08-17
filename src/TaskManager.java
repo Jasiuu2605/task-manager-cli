@@ -18,10 +18,22 @@ public class TaskManager {
     }
 
     public void changeTaskStatus(int id, TaskStatus newStatus) {
-        Optional<Task> task = findTaskById(id);
+        Task task = findTaskById(id)
+                .orElseThrow(() -> new TaskNotFoundException(id));
 
-        task.ifPresent(foundTask -> {
-            foundTask.changeStatus(newStatus);
-        });
+        task.changeStatus(newStatus);
     }
-}
+
+    public void removeTask(int id) {
+        Task task = findTaskById(id).orElseThrow(() -> new TaskNotFoundException(id));
+
+        tasks.remove(task);
+    }
+
+    public List<Task> getTasksByStatus(TaskStatus status) {
+        return tasks.stream().filter(task -> task.getStatus() == status).toList();
+    }
+
+
+    }
+

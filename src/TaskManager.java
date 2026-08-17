@@ -5,9 +5,29 @@ import java.util.Comparator;
 
 public class TaskManager {
     private List<Task> tasks = new ArrayList<>();
+    private int nextId = 1;
 
     public void addTask(Task task) {
         tasks.add(task);
+    }
+
+    public Task addTask(
+            String title,
+            String description,
+            TaskPriority priority
+    ) {
+        Task task = new Task(
+                nextId,
+                title,
+                description,
+                TaskStatus.TODO,
+                priority
+        );
+
+        tasks.add(task);
+        nextId++;
+
+        return task;
     }
 
     public List<Task> getTasks() {

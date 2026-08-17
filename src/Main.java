@@ -7,26 +7,6 @@ public class Main {
 
         boolean running = true;
 
-        taskManager.addTask(
-                new Task(
-                        1,
-                        "Learn Java",
-                        "Practice Java basics",
-                        TaskStatus.TODO,
-                        TaskPriority.HIGH
-                )
-        );
-
-        taskManager.addTask(
-                new Task(
-                        2,
-                        "Learn SQL",
-                        "Practice SQL queries",
-                        TaskStatus.TODO,
-                        TaskPriority.MEDIUM
-                )
-        );
-
         while (running) {
             System.out.println();
             System.out.println("TASK MANAGER");
@@ -41,8 +21,6 @@ public class Main {
             switch (option) {
                 case 1 -> System.out.println(taskManager.getTasks());
                 case 2 -> {
-                    System.out.println("ID: ");
-                    int id = scanner.nextInt();
                     scanner.nextLine();
 
                     System.out.println("Title: ");
@@ -66,14 +44,8 @@ public class Main {
                         default -> TaskPriority.MEDIUM;
                     };
 
-                    Task task = new Task(id,
-                            title,
-                            description,
-                            TaskStatus.TODO,
-                            priority);
-
-                    taskManager.addTask(task);
-                    System.out.println("Task added");
+                    Task task = taskManager.addTask(title, description, priority);
+                    System.out.println("Task added: " + task);
                 }
                 case 3 -> {
                     System.out.println("Bye");

@@ -1,51 +1,73 @@
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
-
+        Scanner scanner = new Scanner(System.in);
         TaskManager taskManager = new TaskManager();
 
-        Task task1 = new Task(
-                1,
-                "Learn Java",
-                "Practice Java basics",
-                TaskStatus.TODO,
-                TaskPriority.HIGH
+        boolean running = true;
+
+        taskManager.addTask(
+                new Task(
+                        1,
+                        "Learn Java",
+                        "Practice Java basics",
+                        TaskStatus.TODO,
+                        TaskPriority.HIGH
+                )
         );
 
-        Task task2 = new Task(
-                2,
-                "Learn SQL",
-                "Practice SQL queries",
-                TaskStatus.TODO,
-                TaskPriority.MEDIUM
+        taskManager.addTask(
+                new Task(
+                        2,
+                        "Learn SQL",
+                        "Practice SQL queries",
+                        TaskStatus.TODO,
+                        TaskPriority.MEDIUM
+                )
         );
 
-        Task task3 = new Task(
-                3,
-                "Clean code",
-                "Read about clean code",
-                TaskStatus.IN_PROGRESS,
-                TaskPriority.LOW
-        );
+        while (running) {
+            System.out.println();
+            System.out.println("TASK MANAGER");
+            System.out.println("1. Show tasks");
+            System.out.println("2. Add task");
+            System.out.println("3. Exit");
 
-        taskManager.addTask(task1);
-        taskManager.addTask(task2);
-        taskManager.addTask(task3);
+            System.out.print("Choose option: ");
 
-        System.out.println("ALL TASKS:");
-        System.out.println(taskManager.getTasks());
+            int option = scanner.nextInt();
 
-        System.out.println();
+            switch (option) {
+                case 1 -> System.out.println(taskManager.getTasks());
+                case 2 -> {
+                    System.out.println("ID: ");
+                    int id = scanner.nextInt();
+                    scanner.nextLine();
 
-        System.out.println("HIGH PRIORITY:");
-        System.out.println(
-                taskManager.getTasksByPriority(TaskPriority.HIGH)
-        );
+                    System.out.println("Title: ");
+                    String title = scanner.nextLine();
 
-        System.out.println();
+                    System.out.println("Description: ");
+                    String description = scanner.nextLine();
 
-        System.out.println("SORTED BY PRIORITY:");
-        System.out.println(
-                taskManager.getTaskSortedByPriority()
-        );
+                    Task task = new Task(id,
+                            title,
+                            description,
+                            TaskStatus.TODO,
+                            TaskPriority.MEDIUM);
+
+                    taskManager.addTask(task);
+                    System.out.println("Task added");
+                }
+                case 3 -> {
+                    System.out.println("Bye");
+                    running = false;
+                }
+                default -> System.out.println("Invalid option");
+            }
+        }
+
+        scanner.close();
     }
 }

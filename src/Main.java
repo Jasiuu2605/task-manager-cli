@@ -1,4 +1,5 @@
 import java.util.Scanner;
+import java.util.List;
 
 public class Main {
     public static void main(String[] args) {
@@ -26,11 +27,12 @@ public class Main {
             System.out.println("2. Add task");
             System.out.println("3. Change Task");
             System.out.println("4. Remove Task");
-            System.out.println("5. Exit");
+            System.out.println("5. Filter task by status");
+            System.out.println("6. Exit");
 
             System.out.print("Choose option: ");
 
-            int option = scanner.nextInt();
+            int option = readInt(scanner);
 
             switch (option) {
                 case 1 -> {
@@ -43,7 +45,6 @@ public class Main {
                     }
                 }
                 case 2 -> {
-                    scanner.nextLine();
 
                     System.out.println("Title: ");
                     String title = scanner.nextLine();
@@ -56,8 +57,7 @@ public class Main {
                     System.out.println("2. MEDIUM");
                     System.out.println("3. HIGH");
 
-                    int priorityOption = scanner.nextInt();
-                    scanner.nextLine();
+                    int priorityOption = readInt(scanner);
 
                     TaskPriority priority = switch (priorityOption) {
                         case 1 -> TaskPriority.LOW;
@@ -71,14 +71,14 @@ public class Main {
                 }
                 case 3 -> {
                     System.out.println("Task id: ");
-                    int id = scanner.nextInt();
+                    int id = readInt(scanner);
 
                     System.out.println("New status");
                     System.out.println("1. TODO");
                     System.out.println("2. IN_PROGRESS");
                     System.out.println("3. DONE");
 
-                    int statusOption = scanner.nextInt();
+                    int statusOption = readInt(scanner);
                     TaskStatus newStatus = switch (statusOption) {
                         case 1 -> TaskStatus.TODO;
                         case 2 -> TaskStatus.IN_PROGRESS;
@@ -95,7 +95,7 @@ public class Main {
                 }
                 case 4 -> {
                     System.out.println("Task id: ");
-                    int id = scanner.nextInt();
+                    int id = readInt(scanner);
 
                     try {
                         taskManager.removeTask(id);
@@ -105,6 +105,35 @@ public class Main {
                     }
                 }
                 case 5 -> {
+                    System.out.println("Choose status:");
+                    System.out.println("1. TODO");
+                    System.out.println("2. IN_PROGRESS");
+                    System.out.println("3. DONE");
+
+                    int statusOption = readInt(scanner);
+
+                    TaskStatus status = switch (statusOption) {
+                        case 1 -> TaskStatus.TODO;
+                        case 2 -> TaskStatus.IN_PROGRESS;
+                        case 3 -> TaskStatus.DONE;
+                        default -> null;
+                    };
+
+                    if (status == null) {
+                        System.out.println("Invalid status");
+                    } else {
+                        List<Task> filteredTasks = taskManager.getTasksByStatus(status);
+
+                        if (filteredTasks.isEmpty()) {
+                            System.out.println("No tasks with status " + status);
+                        } else {
+                            for (Task task : filteredTasks) {
+                                System.out.println(task);
+                            }
+                        }
+                    }
+                }
+                case 6 -> {
                     System.out.println("Bye");
                     running = false;
                 }
@@ -115,4 +144,15 @@ public class Main {
         scanner.close();
     }
 
+    private static int readInt(Scanner scanner) {
+        while (true) {
+            String input = scanner.nextLine();
+
+            try {
+                return Integer.parseInt(input);
+            } catch (NumberFormatException e) {
+                System.out.print("Enter a valid number: ");
+            }
+        }
+    }
 }

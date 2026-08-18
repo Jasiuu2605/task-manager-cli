@@ -39,12 +39,10 @@ public class Task {
 
     @Override
     public String toString() {
-        return "Task{" +
-                "id=" + id +
-                ", title='" + title + '\'' +
-                ", description='" + description + '\'' +
-                ", status=" + status +
-                ", priority=" + priority +
-                '}';
+        return "[" + id + "] "
+                + title
+                + " | " + status
+                + " | " + priority
+                + " | " + description;
     }
 }

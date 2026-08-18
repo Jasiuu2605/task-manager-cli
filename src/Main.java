@@ -25,14 +25,23 @@ public class Main {
             System.out.println("1. Show tasks");
             System.out.println("2. Add task");
             System.out.println("3. Change Task");
-            System.out.println("4. Exit");
+            System.out.println("4. Remove Task");
+            System.out.println("5. Exit");
 
             System.out.print("Choose option: ");
 
             int option = scanner.nextInt();
 
             switch (option) {
-                case 1 -> System.out.println(taskManager.getTasks());
+                case 1 -> {
+                    if (taskManager.getTasks().isEmpty()) {
+                        System.out.println("No tasks");
+                    } else {
+                        for (Task task : taskManager.getTasks()) {
+                            System.out.println(task);
+                        }
+                    }
+                }
                 case 2 -> {
                     scanner.nextLine();
 
@@ -85,6 +94,17 @@ public class Main {
                     }
                 }
                 case 4 -> {
+                    System.out.println("Task id: ");
+                    int id = scanner.nextInt();
+
+                    try {
+                        taskManager.removeTask(id);
+                        System.out.println("Task removed");
+                    } catch (TaskNotFoundException e) {
+                        System.out.println(e.getMessage());
+                    }
+                }
+                case 5 -> {
                     System.out.println("Bye");
                     running = false;
                 }

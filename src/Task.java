@@ -1,11 +1,17 @@
 public class Task {
-    private int id;
+    private final int id;
     private String title;
     private String description;
     private TaskStatus status;
     private TaskPriority priority;
 
-    public Task(int id, String title, String description, TaskStatus status, TaskPriority priority) {
+    public Task(
+            int id,
+            String title,
+            String description,
+            TaskStatus status,
+            TaskPriority priority
+    ) {
         this.id = id;
         this.title = title;
         this.description = description;
@@ -29,12 +35,12 @@ public class Task {
         return status;
     }
 
-    public void changeStatus(TaskStatus newStatus) {
-        this.status = newStatus;
-    }
-
     public TaskPriority getPriority() {
         return priority;
+    }
+
+    public void changeStatus(TaskStatus newStatus) {
+        this.status = newStatus;
     }
 
     @Override

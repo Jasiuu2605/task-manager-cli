@@ -25,7 +25,7 @@ public class Main {
             System.out.println("TASK MANAGER");
             System.out.println("1. Show tasks");
             System.out.println("2. Add task");
-            System.out.println("3. Change Task");
+            System.out.println("3. Change Task status");
             System.out.println("4. Remove Task");
             System.out.println("5. Filter task by status");
             System.out.println("6. Exit");
@@ -36,13 +36,7 @@ public class Main {
 
             switch (option) {
                 case 1 -> {
-                    if (taskManager.getTasks().isEmpty()) {
-                        System.out.println("No tasks");
-                    } else {
-                        for (Task task : taskManager.getTasks()) {
-                            System.out.println(task);
-                        }
-                    }
+                    printTasks(taskManager.getTasks());
                 }
                 case 2 -> {
 
@@ -123,14 +117,7 @@ public class Main {
                         System.out.println("Invalid status");
                     } else {
                         List<Task> filteredTasks = taskManager.getTasksByStatus(status);
-
-                        if (filteredTasks.isEmpty()) {
-                            System.out.println("No tasks with status " + status);
-                        } else {
-                            for (Task task : filteredTasks) {
-                                System.out.println(task);
-                            }
-                        }
+                        printTasks(filteredTasks);
                     }
                 }
                 case 6 -> {
@@ -153,6 +140,17 @@ public class Main {
             } catch (NumberFormatException e) {
                 System.out.print("Enter a valid number: ");
             }
+        }
+    }
+
+    private static void printTasks(List<Task> tasks) {
+        if (tasks.isEmpty()) {
+            System.out.println("No tasks");
+            return;
+        }
+
+        for (Task task : tasks) {
+            System.out.println(task);
         }
     }
 }

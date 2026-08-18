@@ -4,12 +4,8 @@ import java.util.Optional;
 import java.util.Comparator;
 
 public class TaskManager {
-    private List<Task> tasks = new ArrayList<>();
+    private final List<Task> tasks = new ArrayList<>();
     private int nextId = 1;
-
-    public void addTask(Task task) {
-        tasks.add(task);
-    }
 
     public Task addTask(
             String title,
@@ -31,7 +27,7 @@ public class TaskManager {
     }
 
     public List<Task> getTasks() {
-        return tasks;
+        return List.copyOf(tasks);
     }
 
     public Optional<Task> findTaskById(int id) {
@@ -66,7 +62,6 @@ public class TaskManager {
                 .sorted(Comparator.comparing(Task::getPriority).reversed())
                 .toList();
     }
-
 
     }
 
